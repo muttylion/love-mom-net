@@ -1,12 +1,128 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Volunteer | LoveMom.net</title><meta name="description" content="Volunteer your expertise to support families in need."><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site-config.js"></script><script defer src="assets/site.js"></script><script defer src="assets/email-links.js"></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Volunteer | LoveMom.net</title><meta name="description" content="Give your time or share your skills with LoveMom.net. Join our community in calling for accountability and lasting change for families in crisis."><link rel="stylesheet" href="assets/site.css"><script defer src="assets/site-config.js"></script><script defer src="assets/site.js"></script><script defer src="assets/email-links.js"></script>
+<style>
+/* Volunteer page only */
+.volunteer-page { padding-block: clamp(36px,4.6vw,65px) clamp(49px,5vw,75px); }
+.volunteer-grid {
+  grid-template-areas: "intro invite" "thanks invite";
+  grid-template-rows: min-content 1fr;
+  grid-template-columns: minmax(0,1.14fr) minmax(0,.86fr);
+  gap: 29px clamp(28px,4.25vw,58px);
+}
+.volunteer-intro {grid-area:intro}
+.volunteer-grid .eyebrow {font-size:.875rem; margin-bottom:12px; color:#b21c65}
+.volunteer-page h1 {font-size:clamp(3.3rem,6.3vw,5rem); letter-spacing:-.015em; font-weight:600; line-height:1.08; margin:0 0 28px}
+.volunteer-grid p {font-size:1.125rem; margin-bottom:1.05em}
+.volunteer-list {margin:24px 0 0; grid-template-columns:repeat(2,minmax(0,1fr))}
+.volunteer-list div {display:flex; gap:6px; align-items:center; line-height:1.34; min-height:49px; font-size:1.0625rem}
+.volunteer-list span {font:1.22em/1 Georgia,serif}
+.volunteer-panel {grid-area:invite;padding:clamp(24px,2.55vw,35px)}
+.volunteer-panel .symbol {font:3.55rem/1 Georgia,serif; margin:0 0 10px}
+.volunteer-panel h2 {font:600 clamp(2.25rem,3.48vw,2.8rem)/1.045 'Cormorant Garamond',Georgia,serif; color:var(--plum); margin:0 0 27px; text-wrap:balance}
+.volunteer-panel .volunteer-contact {display:flex;flex-wrap:wrap;gap:2px 9px; margin-block:22px 16px}
+.volunteer-contact a {overflow-wrap:anywhere}
+.volunteer-panel .status {padding:17px 18px;margin:16px 0 19px}
+.volunteer-panel .form-link {display:flex;align-items:flex-start;gap:10px;font-weight:700;line-height:1.4;color:#79214d}
+.form-link svg {flex:none}
+.volunteer-panel .status p {font-size:1rem;line-height:1.45;margin:8px 0 0 31px}
+.volunteer-panel a:hover {color:#991256}
+.volunteer-panel .btn {text-align:center}
+.volunteer-panel .btn:hover {color:white;background:var(--dark)}
+.volunteer-heroes {grid-area:thanks; padding-top:26px; border-top:1px solid #dcaec4}
+.volunteer-heroes h2 {display:flex;gap:14px;align-items:center; font-size:clamp(1.9rem,2.8vw,2.4rem); line-height:1.15; color:var(--plum); margin:0 0 14px}
+.volunteer-heroes svg {color:#b53578;flex:none}
+.volunteer-heroes p {margin:0}
+@media(min-width:921px) and (max-width:1140px) {
+  .volunteer-list {gap:10px}
+  .volunteer-list div {font-size:1rem;padding:10px}
+}
+@media(max-width:920px) {
+  .volunteer-grid {grid-template-columns:1fr; grid-template-areas:"intro" "invite" "thanks";grid-template-rows:auto;gap:32px}
+  .volunteer-panel {padding:clamp(22px,4vw,32px)}
+  .volunteer-panel h2 {max-width:25ch;text-wrap:pretty}
+  .volunteer-heroes {padding-top:0; border:0}
+}
+@media(max-width:650px) {
+  .volunteer-list {grid-template-columns:1fr;gap:8px}
+  .volunteer-list div {min-height:44px; padding:9px 12px}
+  .volunteer-grid p {font-size:1.0625rem}
+  .volunteer-grid .eyebrow {font-size:.8rem}
+  .volunteer-page h1 {font-size:clamp(2.9rem,12.9vw,4rem);margin-bottom:20px}
+  .volunteer-panel .symbol {font-size:2.7rem}
+  .volunteer-panel h2 {font-size:clamp(1.94rem,8.6vw,2.45rem); margin-bottom:22px; line-height:1.09}
+  .volunteer-panel .status {padding:15px}
+  .volunteer-panel .status p {margin-left:0}
+  .volunteer-heroes h2 {font-size:clamp(1.45rem,6.6vw,1.9rem); gap:10px}
+  .volunteer-heroes svg {width:37px;height:auto}
+  .volunteer-panel .btn {display:block;padding:12px;line-height:1.4}
+}
+@media(max-width:380px) {
+  .volunteer-panel {padding:18px 15px}
+  .volunteer-page .content-wrap {padding-inline:15px}
+  .volunteer-panel .form-link {font-size:1rem;gap:8px}
+}
+.volunteer-grid p {text-wrap:pretty}
+/* Use the site's compact menu before the links reach the edge of the screen. */
+@media(min-width:921px) and (max-width:1100px) {
+  .menu-toggle {display:block}
+  .header-inner {min-height:70px}
+  .nav-list {display:none;position:absolute;top:70px;left:0;right:0;background:#fff8fc;z-index:30;padding:18px 24px 22px;box-shadow:0 16px 26px #74254820;flex-direction:column;align-items:stretch;gap:0}
+  .nav-list.open {display:flex}
+  .nav-list a {font-size:20px;padding:10px 8px}
+  .nav-list .nav-contact {align-self:flex-start;margin-top:8px}
+}
+</style>
+</head>
 <body data-page="volunteer.html">
 <div class="emergency">Someone in immediate danger? Call <a href="tel:911">911</a>. For mental health crisis support, call or text <a href="tel:988">988</a>.</div>
 <header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="LoveMom.net home"><span class="brand-heart">♡</span><span>Love<span class="brand-mom">Mom</span><small>.net</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list">☰ Menu</button><nav id="nav-list" class="nav-list" aria-label="Main navigation"><a href="index.html" class="" >Home</a><a href="our-mission.html" class="" >Our Mission</a><a href="help-support.html" class="" >Help &amp; Support</a><a href="volunteer.html" class="active " aria-current="page">Volunteer</a><a href="our-story.html" class="" >Our Story</a><a href="advocacy-action.html" class="" >Advocacy &amp; Action</a><a href="news.html" class="" >News</a><a href="contact.html" class="nav-contact" >Contact</a></nav></div></header>
 <div class="construction" role="status"><span aria-hidden="true">♡</span><strong>LoveMom.net is currently under construction.</strong> We appreciate your patience as we continue building this site.</div>
-<main id="content"><div class="general-page volunteer-page blush-soft"><div class="content-wrap"><div class="container volunteer-grid">
-<div><p class="eyebrow">Offer the gift of your expertise</p><h2>Volunteer</h2><p>Sometimes the right professional, at the right moment, can make a meaningful difference for a family searching for answers.</p><p>We are building a compassionate network of people who may be willing to donate their time and professional experience to families in need.</p><div class="volunteer-list"><div>♡ Mental health professionals</div><div>♡ Attorneys &amp; legal advocates</div><div>♡ Social workers</div><div>♡ Family &amp; child advocates</div><div>♡ Grief support professionals</div><div>♡ Community resource guides</div><div>♡ Educators &amp; trainers</div><div>♡ Communications &amp; technology</div></div></div>
-<aside class="volunteer-panel"><div class="symbol">♡</div><h3>One act of kindness can change a family's path.</h3><p>Are you a credentialed professional or experienced community volunteer interested in contributing your skills?</p><p>Our volunteer network is in development. We'll invite expressions of interest once we have a secure process for receiving information, checking credentials where appropriate, and safeguarding families' privacy.</p><p><strong>Volunteer contact:</strong> <a href="mailto:volunteer@lovemom.net">volunteer@lovemom.net</a></p><div class="status"><strong>Coming soon:</strong> A secure professional interest form and information about volunteer roles.</div><a class="btn primary email-cta" href="mailto:volunteer@lovemom.net" id="volunteerEmail">Email us about volunteering ↗</a></aside>
-</div></div></div></main>
+<main id="content">
+  <div class="general-page volunteer-page blush-soft">
+    <div class="content-wrap">
+      <div class="container volunteer-grid">
+        <div class="volunteer-intro">
+          <p class="eyebrow">Share your time or expertise</p>
+          <h1>Volunteer</h1>
+          <p>Sometimes the right professional, at the right moment, can make a meaningful difference for a family searching for answers.</p>
+          <p>We are building a compassionate network of people who may be willing to donate their time and professional experience to families in need.</p>
+          <p>We’re also seeking community members to join our mission to strengthen accountability and change how agencies respond to families in crisis.</p>
+          <div class="volunteer-list" role="list" aria-label="Who can volunteer">
+            <div role="listitem"><span aria-hidden="true">♡</span> Mental health professionals</div>
+            <div role="listitem"><span aria-hidden="true">♡</span> Attorneys &amp; legal advocates</div>
+            <div role="listitem"><span aria-hidden="true">♡</span> Social workers</div>
+            <div role="listitem"><span aria-hidden="true">♡</span> Family &amp; child advocates</div>
+            <div role="listitem"><span aria-hidden="true">♡</span> Grief support professionals</div>
+            <div role="listitem"><span aria-hidden="true">♡</span> Community resource guides</div>
+            <div role="listitem"><span aria-hidden="true">♡</span> Educators &amp; trainers</div>
+            <div role="listitem"><span aria-hidden="true">♡</span> Communications &amp; technology</div>
+            <div role="listitem"><span aria-hidden="true">♡</span> Community members</div>
+            <div role="listitem"><span aria-hidden="true">♡</span> Political leaders</div>
+          </div>
+        </div>
+        <aside class="volunteer-panel" aria-labelledby="kindness-heading">
+          <div class="symbol" aria-hidden="true">♡</div>
+          <h2 id="kindness-heading">One act of kindness can change a family’s path.</h2>
+          <p>Are you a credentialed professional who’d like to share your skills? Are you a community member with a little time to give?</p>
+          <p>We invite you to email us and tell us how you’d like to help. You might research local resources, help organize an event or reach out to lawmakers.</p>
+          <p>If you’re unsure where to start, we’d love to hear from you, too.</p>
+          <p class="volunteer-contact"><strong>Volunteer contact</strong> <a href="mailto:volunteer@lovemom.net">volunteer@lovemom.net</a></p>
+          <div class="status">
+            <a class="form-link" href="assets/LoveMom-Volunteer-Interest-Form.pdf" download="LoveMom-Volunteer-Interest-Form.pdf" type="application/pdf">
+              <svg aria-hidden="true" width="21" height="24" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.6h10l7 7V24a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3.6a2 2 0 0 1 2-2Z"/><path d="M14 2v7h6M7 14h9M7 19h7"/></svg>
+              <span>Download the Volunteer Interest Form</span>
+            </a>
+            <p>Fill out the PDF, save a copy and attach it to your email. Please leave out medical information, case details and other people’s personal information.</p>
+          </div>
+          <a class="btn primary email-cta" href="mailto:volunteer@lovemom.net" id="volunteerEmail">Email us about volunteering</a>
+        </aside>
+        <section class="volunteer-heroes" aria-labelledby="heroes-heading">
+          <h2 id="heroes-heading"><svg viewBox="0 0 55 43" width="51" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.6 34.8C10 27 1.9 18.9 1.9 11.1C1.9 1.1 14.6-1.1 17.6 9.1C20.6-1.1 33.3 1.1 33.3 11.1C33.3 18.9 25.2 27 17.6 34.8Z"/><path d="M39 40.3C32.2 33.3 25.5 26.9 25.5 20.1C25.5 11.4 36.4 9.7 39 18.2C41.6 9.7 52.5 11.4 52.5 20.1C52.5 26.9 45.8 33.3 39 40.3Z"/></svg>Our Volunteer Heroes</h2>
+          <p>To everyone who has given an hour, shared an idea or helped build LoveMom.net, thank you. You’re helping us honor Emory and Harlow and work toward a day when every family asking for help is heard.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
 <footer class="site-footer"><div class="footer-inner"><div><a href="index.html" class="footer-brand">♡ LoveMom.net</a><p>In loving memory of Emory & Harlow.</p><p class="footer-tag">The Truth Matters. Their Lives Matter. And Change Cannot Wait.</p></div><div class="footer-links"><a href="help-support.html">Help & Support</a><a href="volunteer.html">Volunteer</a><a href="advocacy-action.html">Advocacy & Action</a><a href="contact.html">Contact</a></div><div><strong>Important</strong><p>LoveMom is not an emergency service, medical provider, or child-protection agency. For immediate danger, call 911. For emotional crisis support, call or text 988.</p><p>© 2026 LoveMom.net</p></div></div></footer>
 <input type="file" class="visually-hidden" id="photo-picker" accept="image/*" aria-label="Choose a replacement photograph"/>
 </body></html>
