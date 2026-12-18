@@ -1,0 +1,7 @@
+# LOV-16: Letter release
+
+Denise releases a cleared, final PDF by placing it in **RELEASE LETTERS — approved PDFs only**. Use the number from the public correspondence index: e.g. `01-letter.pdf` for the original; `01-response.pdf` for the response. Do not place unreleased originals or drafts in the release folder. Unrecognized names, duplicates, shortcuts, non-PDFs, and files over 4 MiB are not served. Move a file out to withdraw future downloads; already downloaded copies cannot be recalled.
+
+## One-time setup
+
+Enable Drive API in a Google Cloud project. Create a dedicated, non-delegated service account; share ONLY the release folder with its email as Viewer. No public Drive sharing. Set `LETTER_RELEASE_FOLDER_ID` and secret `LETTER_RELEASE_SERVICE_ACCOUNT_JSON` in Netlify function environment variables; never commit credentials or place them in the browser. Verify the function directory is netlify/functions. Test with a dummy PDF in a separate restricted test folder and preview deployment before enabling production. Check availability, download, duplicate rejection, and withdrawal. No actual letter needed for tests. Use `node --test tests/letter-release.test.cjs` for mocked tests. When unavailable the site retains pending labels.
