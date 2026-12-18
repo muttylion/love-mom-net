@@ -70,6 +70,27 @@
   .nav-list a {font-size:20px;padding:10px 8px}
   .nav-list .nav-contact {align-self:flex-start;margin-top:8px}
 }
+
+/* Online volunteer interest form; scoped to this page. */
+.volunteer-form-section {max-width:880px;margin:48px auto 0;padding:clamp(20px,4vw,42px);background:#fff9fc;border:1px solid #e7c3d5;border-radius:21px;box-shadow:var(--shadow);scroll-margin-top:20px}
+.volunteer-form-section h2 {font-size:clamp(2rem,4vw,3rem);margin:0 0 14px}
+.volunteer-form-section .vf-note {font-size:.92rem;color:#574653;margin:8px 0 0}
+.volunteer-form {display:grid;gap:24px;margin-top:24px}
+.vf-fields,.vf-roles {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.volunteer-form label {font-weight:600;color:var(--plum)}
+.vf-field {display:grid;gap:6px;min-width:0}
+.volunteer-form input:not([type=checkbox]):not([type=hidden]),.volunteer-form textarea {display:block;width:100%;min-width:0;padding:11px 12px;border:1px solid #bc8ca7;border-radius:9px;background:white;color:var(--navy);font:inherit}
+.volunteer-form textarea {min-height:110px;resize:vertical}
+.volunteer-form fieldset {min-width:0;margin:0;padding:0;border:0}
+.volunteer-form legend {font-weight:700;color:var(--plum);margin-bottom:5px}
+.vf-option {display:flex;gap:9px;align-items:flex-start;padding:11px;border:1px solid #e9cbda;background:#fff;border-radius:9px;cursor:pointer;font-size:1rem;line-height:1.4}
+.volunteer-form input[type=checkbox] {flex:none;width:19px;height:19px;margin:2px 0 0;accent-color:var(--plum)}
+.volunteer-form :is(input,textarea,button):focus-visible {outline:3px solid #ba4a87;outline-offset:3px}
+.vf-consent {display:flex;align-items:flex-start;gap:10px;font-size:.95rem}
+.volunteer-form button {border:0;font:inherit;font-weight:700;cursor:pointer;justify-self:start}
+.volunteer-form button:hover {background:var(--dark)}
+.volunteer-panel .online-cta {margin-bottom:8px}
+@media(max-width:650px){.vf-fields,.vf-roles{grid-template-columns:1fr}.volunteer-form-section{margin-top:32px}.volunteer-form button{width:100%}}
 </style>
 </head>
 <body data-page="volunteer.html">
@@ -103,23 +124,66 @@
           <div class="symbol" aria-hidden="true">♡</div>
           <h2 id="kindness-heading">One act of kindness can change a family’s path.</h2>
           <p>Are you a credentialed professional who’d like to share your skills? Are you a community member with a little time to give?</p>
-          <p>We invite you to email us and tell us how you’d like to help. You might research local resources, help organize an event or reach out to lawmakers.</p>
+          <p>We invite you to complete our interest form or email us and tell us how you’d like to help. You might research local resources, help organize an event or reach out to lawmakers.</p>
           <p>If you’re unsure where to start, we’d love to hear from you, too.</p>
           <p class="volunteer-contact"><strong>Volunteer contact</strong> <a href="mailto:volunteer@lovemom.net">volunteer@lovemom.net</a></p>
+          <a class="btn primary online-cta" href="#volunteer-interest">Fill out the online form</a>
           <div class="status">
             <a class="form-link" href="assets/LoveMom-Volunteer-Interest-Form.pdf" download="LoveMom-Volunteer-Interest-Form.pdf" type="application/pdf">
               <svg aria-hidden="true" width="21" height="24" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.6h10l7 7V24a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3.6a2 2 0 0 1 2-2Z"/><path d="M14 2v7h6M7 14h9M7 19h7"/></svg>
-              <span>Download the Volunteer Interest Form</span>
+              <span>Download the Volunteer Interest Form (PDF alternative)</span>
             </a>
             <p>Fill out the PDF, save a copy and attach it to your email. Please leave out medical information, case details and other people’s personal information.</p>
           </div>
-          <a class="btn primary email-cta" href="mailto:volunteer@lovemom.net" id="volunteerEmail">Email us about volunteering</a>
+          <a class="email-cta" href="mailto:volunteer@lovemom.net" id="volunteerEmail">Email us about volunteering</a>
         </aside>
         <section class="volunteer-heroes" aria-labelledby="heroes-heading">
           <h2 id="heroes-heading"><svg viewBox="0 0 55 43" width="51" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.6 34.8C10 27 1.9 18.9 1.9 11.1C1.9 1.1 14.6-1.1 17.6 9.1C20.6-1.1 33.3 1.1 33.3 11.1C33.3 18.9 25.2 27 17.6 34.8Z"/><path d="M39 40.3C32.2 33.3 25.5 26.9 25.5 20.1C25.5 11.4 36.4 9.7 39 18.2C41.6 9.7 52.5 11.4 52.5 20.1C52.5 26.9 45.8 33.3 39 40.3Z"/></svg>Our Volunteer Heroes</h2>
           <p>To everyone who has given an hour, shared an idea or helped build LoveMom.net, thank you. You’re helping us honor Emory and Harlow and work toward a day when every family asking for help is heard.</p>
         </section>
       </div>
+      <section class="volunteer-form-section" id="volunteer-interest" aria-labelledby="interest-heading">
+        <p class="eyebrow">Get involved</p>
+        <h2 id="interest-heading">Volunteer Interest Form</h2>
+        <p>Whether you can give an hour or lend a hand regularly, we’d love to hear from you.</p>
+        <p class="vf-note">Your name and email are required. All other details are optional.</p>
+        <form class="volunteer-form" name="volunteer-interest" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/volunteer-thank-you.html" aria-describedby="volunteer-privacy">
+          <input type="hidden" name="form-name" value="volunteer-interest">
+          <p hidden><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="vf-fields">
+            <label class="vf-field">Your name (required)<input name="name" autocomplete="name" required maxlength="120"></label>
+            <label class="vf-field">Email address (required)<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+          </div>
+          <fieldset>
+            <legend>Which volunteer roles interest you?</legend>
+            <p class="vf-note" style="margin:0 0 12px">Check all that apply.</p>
+            <div class="vf-roles">
+              <label class="vf-option"><input type="checkbox" name="mental_health" value="yes"><span>Mental health professionals</span></label>
+              <label class="vf-option"><input type="checkbox" name="legal" value="yes"><span>Attorneys &amp; legal advocates</span></label>
+              <label class="vf-option"><input type="checkbox" name="social_work" value="yes"><span>Social workers</span></label>
+              <label class="vf-option"><input type="checkbox" name="family_advocacy" value="yes"><span>Family &amp; child advocates</span></label>
+              <label class="vf-option"><input type="checkbox" name="grief_support" value="yes"><span>Grief support professionals</span></label>
+              <label class="vf-option"><input type="checkbox" name="resources" value="yes"><span>Community resource guides</span></label>
+              <label class="vf-option"><input type="checkbox" name="education" value="yes"><span>Educators &amp; trainers</span></label>
+              <label class="vf-option"><input type="checkbox" name="communications" value="yes"><span>Communications &amp; technology</span></label>
+              <label class="vf-option"><input type="checkbox" name="community" value="yes"><span>Community members</span></label>
+              <label class="vf-option"><input type="checkbox" name="leadership" value="yes"><span>Political leaders</span></label>
+            </div>
+          </fieldset>
+          <label class="vf-field">How would you like to help?
+            <textarea name="contribution" maxlength="2000" aria-describedby="volunteer-privacy" placeholder="Tell us about a skill you’d like to share or another way you’d like to get involved."></textarea>
+          </label>
+          <label class="vf-field">When are you available?
+            <textarea name="availability" maxlength="1000" placeholder="Share the days, times or number of hours that work for you."></textarea>
+          </label>
+          <div id="volunteer-privacy">
+            <p class="vf-note">LoveMom will use your information to follow up about volunteering. Submissions are processed and stored by our website host, Netlify, and may be emailed to the LoveMom volunteer team. Please do not include medical information, case details, or other people’s personal information. This form is not for emergency assistance.</p>
+            <p class="vf-note">Questions about your information? Contact <a href="mailto:volunteer@lovemom.net">volunteer@lovemom.net</a>.</p>
+          </div>
+          <label class="vf-consent"><input type="checkbox" name="contact_consent" value="yes" required><span>I agree to be contacted by LoveMom about volunteering. (required)</span></label>
+          <button type="submit" class="btn primary">Submit volunteer interest</button>
+        </form>
+      </section>
     </div>
   </div>
 </main>
